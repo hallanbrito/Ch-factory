@@ -1,0 +1,76 @@
+<main>
+  <h1>🏭 Ch-factory</h1>
+  <p class="sub">Marco 1 — clientes, projetos e requisitos (local, 127.0.0.1)</p>
+  @if (erro()) { <p class="erro">{{ erro() }}</p> }
+
+  <section>
+    <h2>Clientes</h2>
+    <form (ngSubmit)="salvarCliente()">
+      <input [(ngModel)]="novoClienteNome" name="clienteNome" placeholder="Nome do cliente" required />
+      <input [(ngModel)]="novoClienteContato" name="clienteContato" placeholder="Contato (opcional)" />
+      <button type="submit">{{ editandoCliente ? 'Salvar edição' : 'Cadastrar cliente' }}</button>
+    </form>
+    <ul>
+      @for (c of clientes(); track c.id) {
+        <li><strong>{{ c.nome }}</strong> {{ c.contato }}
+          <button (click)="editarCliente(c)">editar</button>
+          <button (click)="arquivarCliente(c)">arquivar</button>
+        </li>
+      } @empty { <li>Nenhum cliente ainda.</li> }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Projetos</h2>
+    <form (ngSubmit)="salvarProjeto()">
+      @if (!editandoProjeto) {
+        <select [(ngModel)]="novoProjetoClienteId" name="projetoCliente" required>
+          <option value="" disabled>Cliente…</option>
+          @for (c of clientes(); track c.id) { <option [value]="c.id">{{ c.nome }}</option> }
+        </select>
+      }
+      <input [(ngModel)]="novoProjetoNome" name="projetoNome" placeholder="Nome do projeto" required />
+      <input [(ngModel)]="novoProjetoObjetivo" name="projetoObjetivo" placeholder="Objetivo em uma frase" required />
+      <input [(ngModel)]="novoProjetoRepo" name="projetoRepo" placeholder="owner/repo (opcional)" />
+      <button type="submit">{{ editandoProjeto ? 'Salvar edição' : 'Cadastrar projeto' }}</button>
+    </form>
+    <ul>
+      @for (p of projetos(); track p.id) {
+        <li>
+          <button (click)="selecionarProjeto(p)"><strong>{{ p.nome }}</strong></button>
+          — {{ p.objetivo }} ({{ nomeCliente(p.clienteId) }}, {{ p.estado }})
+          <button (click)="editarProjeto(p)">editar</button>
+          <button (click)="arquivarProjeto(p)">arquivar</button>
+        </li>
+      } @empty { <li>Nenhum projeto ainda. O primeiro é a própria fábrica.</li> }
+    </ul>
+  </section>
+
+  @if (projetoSelecionado(); as projeto) {
+    <section>
+      <h2>Requisitos — {{ projeto.nome }}</h2>
+      <p><strong>{{ pendentes().length }}</strong> pergunta(s) aguardando resposta.</p>
+      <form (ngSubmit)="adicionarPergunta()">
+        <input [(ngModel)]="novaPergunta" name="pergunta" placeholder="Nova pergunta de requisito" required />
+        <button type="submit">Adicionar pergunta</button>
+      </form>
+      <ul>
+        @for (r of requisitos(); track r.id) {
+          <li [class.pendente]="r.estado === 'perguntado'">
+            <strong>{{ r.pergunta }}</strong>
+            @if (r.estado === 'perguntado') {
+              <span class="tag">aguardando resposta</span>
+              <form (ngSubmit)="responder(r)">
+                <input [(ngModel)]="respostas[r.id]" [name]="'resp-' + r.id" placeholder="Resposta" required />
+                <button type="submit">Responder</button>
+              </form>
+            } @else {
+              <span>→ {{ r.resposta }}</span>
+            }
+            <button (click)="arquivarRequisito(r)">arquivar</button>
+          </li>
+        } @empty { <li>Nenhum requisito registrado.</li> }
+      </ul>
+    </section>
+  }
+</main>

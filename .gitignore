@@ -1,0 +1,19 @@
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+# SQLite local
+data/
+*.db
+*.db-wal
+*.db-shm
+# Angular / Node
+node_modules/
+frontend/dist/
+frontend/.angular/
+src/ChFactory.Api/wwwroot/
+# IDE / SO
+.vs/
+.idea/
+.DS_Store

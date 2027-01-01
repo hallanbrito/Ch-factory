@@ -1,6 +1,6 @@
 # 03 — Arquitetura
 
-Decisões de fundo estão nos ADRs; este documento descreve a forma pretendida. Nada aqui está implementado ainda (ver [STATUS.md](../STATUS.md)).
+Decisões de fundo estão nos ADRs; este documento descreve a forma pretendida. No Marco 1 estão implementados os módulos `Projects` e `Requirements` como assemblies separados (`src/Modules/`), o host Minimal API (`src/ChFactory.Api`, só `127.0.0.1`) e a UI Angular fina (`frontend/`). Os demais módulos ainda não existem (ver [STATUS.md](../STATUS.md)).
 
 ## Forma geral
 
@@ -56,3 +56,6 @@ Runtime de IA executa isolado conforme ADR-003 e [06-SEGURANCA.md](06-SEGURANCA.
 ## O que deliberadamente não há
 
 Fila distribuída, cache externo, autenticação multiusuário, API pública. Se um dia forem necessários, entram como fatia com ADR próprio — não como pré-requisito.
+## Persistência por módulo (decisão da Fatia 1)
+
+Cada módulo tem seu próprio `DbContext` no **mesmo arquivo SQLite**, com tabelas prefixadas pelo módulo (`projetos_*`, `requisitos_*`) e histórico de migrações separado (`__EFMigrationsHistory_Projects`, `__EFMigrationsHistory_Requirements`). Entidades e `DbContext` são `internal`; módulos se falam só por contratos públicos (ex.: `IProjectCatalog`, pelo qual `Requirements` valida o projeto sem tocar nas tabelas de `Projects` — o vínculo `Requisito.ProjetoId` é lógico, sem FK física entre módulos). `Evento` existe por módulo (`projetos_eventos`, `requisitos_eventos`), sem tabela compartilhada.

@@ -26,4 +26,4 @@ Descartado:
 
 ## Consequências
 
-Começamos do zero em código, mas não em aprendizado. O CHDevFlow permanece como referência histórica, sem manutenção. Se um trecho dele um dia for portado, será por fatia, com teste e registro neste ADR ou em ADR novo.
+Começamos do zero em código, mas não em aprendizado. O CHDevFlow permanece como referência histórica, sem manutenção. Se um trecho dele um dia for portado, será por fatia, com teste e registro em ADR novo (ADR aceito não se edita).

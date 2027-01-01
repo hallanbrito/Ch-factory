@@ -11,7 +11,7 @@ O CHDevFlow espalhou estado entre GitHub Project, JSONs, snapshots e locks em ar
 - **Monólito modular**: uma aplicação, módulos com fronteiras explícitas (ver [03-ARQUITETURA.md](../03-ARQUITETURA.md)), sem microsserviços.
 - **SQLite** como persistência desde a primeira fatia, com migrações versionadas e backup por cópia de arquivo.
 - **Interface web local** para o engenheiro e formulário público por link para o cliente, servidos pela mesma aplicação.
-- Linguagem/framework escolhidos na Fatia 1 por critério escrito: produtividade do engenheiro, ecossistema de adapters (GitHub, subprocessos de CLI), testes rápidos e um comando para subir. A escolha e o critério ficam registrados em atualização deste ADR ou ADR complementar — antes do primeiro código, não depois.
+- Linguagem/framework escolhidos na Fatia 1 por critério escrito: produtividade do engenheiro, ecossistema de adapters (GitHub, subprocessos de CLI), testes rápidos e um comando para subir. A escolha e o critério ficam registrados em ADR complementar (ADR-005) — antes do primeiro código, não depois. ADR aceito não se edita.
 
 ## Consequências
 

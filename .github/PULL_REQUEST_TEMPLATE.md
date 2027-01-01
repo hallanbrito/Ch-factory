@@ -10,7 +10,8 @@
 
 - [ ] Testes relevantes passando (link ou saída resumida)
 - [ ] Critério de aceite da etapa demonstrado
-- [ ] Consumo/cota da execução registrado (ou "desconhecido" explícito)
+- [ ] Consumo/cota da execução registrado (ou "desconhecido" explícito, ou N/A em execução manual)
+- [ ] Sem segredos nem dados pessoais reais no diff
 
 ## Documentação e estado
 

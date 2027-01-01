@@ -4,9 +4,9 @@ Como a fábrica conversa com uma IA instalada via CLI na máquina do engenheiro.
 
 ## Operações
 
-- **discover** — o adapter declara: nome, perfis que atende (ex.: implementar, auditar, documentar), como é invocado, capacidades (edita arquivos? roda testes? abre PR?) e limites conhecidos.
+- **discover** — o adapter declara: nome, perfis que atende (ex.: implementar, auditar, documentar), como é invocado, capacidades (edita arquivos? roda testes?) e limites conhecidos.
 - **execute** — recebe uma Etapa (objetivo, escopo, exclusões, critério de aceite, baseline) e um workspace/branch próprios; devolve um identificador de execução e transmite logs.
-- **status** — estado atual da execução: rodando, aguardando, concluída, falhou — com última atividade.
+- **status** — estado atual da execução, na mesma máquina de estados do modelo de dados: `disparada`, `rodando`, `concluida`, `cancelada`, `falhou`, `interrompida` — com última atividade.
 - **cancel** — para a execução de forma limpa: processo encerrado, workspace preservado para inspeção, estado final `cancelada` com motivo.
 - **resume** — retoma execução interrompida quando o runtime suporta; quando não suporta, a fábrica encerra como `interrompida` e oferece nova execução. Nunca finge retomada.
 
@@ -14,7 +14,7 @@ Como a fábrica conversa com uma IA instalada via CLI na máquina do engenheiro.
 
 - Uma execução = uma etapa = um workspace = uma branch. Nada de duas IAs no mesmo workspace ao mesmo tempo.
 - O runtime trabalha dentro do sandbox definido em [06-SEGURANCA.md](06-SEGURANCA.md); fora dele, não escreve.
-- Resultado esperado: código na branch + evidências (testes rodados e resultado, resumo do que foi feito, dúvidas). PR pode ser aberta pela fábrica ou pelo runtime, conforme capacidade declarada — merge, nunca.
+- Resultado esperado: código na branch + evidências (testes rodados e resultado, resumo do que foi feito, dúvidas). Quem faz `git push` e abre a Draft PR é **sempre a fábrica**, fora do sandbox, depois de inspecionar o diff; o runtime nunca recebe credencial do GitHub. Merge, nunca.
 - Falha do runtime é informação, não vergonha: registra-se o erro e a etapa volta para `pronta` ou `bloqueada`, com motivo.
 
 ## Cota e consumo

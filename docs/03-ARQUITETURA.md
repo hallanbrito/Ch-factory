@@ -24,8 +24,8 @@ Decisões de fundo estão nos ADRs; este documento descreve a forma pretendida. 
 
 ## Módulos e fronteiras
 
-- **clientes/projetos** — cadastro e objetivo do projeto. Não conhece IA nem GitHub.
-- **requisitos** — formulário, respostas, rodadas de questionamento, completude. Não conhece execução.
+- **clientes/projetos** — cadastro e objetivo do projeto. Não conhece IA e não chama a API do GitHub; guarda apenas a referência opcional de repositório (owner/repo).
+- **requisitos** — formulário, respostas, rodadas de questionamento, completude. Não conhece execução. No M2 o questionamento é checklist + heurísticas determinísticas com curadoria do engenheiro, sem IA (RF-04).
 - **etapas** — plano de entrega e DAG de dependências; validação de ciclo/órfã fail-closed (herança do Control Center do CHDevFlow).
 - **execuções/runtimes** — dispara/para/retoma execuções pelo contrato de [05-CONTRATO-RUNTIME-IA.md](05-CONTRATO-RUNTIME-IA.md); cada runtime é um adapter.
 - **cota/consumo** — registra consumo por execução e agrega por runtime; "desconhecido" é valor válido.
@@ -33,9 +33,13 @@ Decisões de fundo estão nos ADRs; este documento descreve a forma pretendida. 
 
 Regra de fronteira: módulos se falam por serviços internos e eventos registrados; nenhum módulo acessa a tabela de outro diretamente. Adapter externo (GitHub, runtime) nunca vaza tipo próprio para dentro do domínio.
 
+## Interface e formulário público
+
+Dois listeners separados, sempre: o painel do engenheiro escuta só em `127.0.0.1` e **nunca é exposto**; o formulário do cliente roda em porta própria e só é exposto sob demanda (túnel temporário ou LAN/presencial), porque sem isso o cliente remoto não alcança o link — e expor a mesma porta exporia o painel sem login. A topologia fina (túnel × relay) é decisão do M2, registrada em ADR-006 antes de o formulário entrar.
+
 ## Persistência
 
-SQLite desde o dia 1 (ADR-002), com migrações versionadas. Estado não vive em JSON solto, snapshot manual nem só no GitHub — outro erro do CHDevFlow que não se repete. GitHub é integração e fonte do histórico de código; a fábrica é fonte do estado do processo (requisitos, etapas, execuções, cota).
+SQLite desde o dia 1 (ADR-002), com migrações versionadas. Backup com o app aberto usa `VACUUM INTO`/Online Backup — copiar só o arquivo `.db` em modo WAL pode gerar backup inconsistente. Estado não vive em JSON solto, snapshot manual nem só no GitHub — outro erro do CHDevFlow que não se repete. GitHub é integração e fonte do histórico de código; a fábrica é fonte do estado do processo (requisitos, etapas, execuções, cota).
 
 ## Eventos
 

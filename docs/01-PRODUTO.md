@@ -4,7 +4,7 @@
 
 **Engenheiro/PO (dono da fábrica).** Recebe o pedido do cliente, conduz os requisitos, aprova o plano de etapas, dispara e para execuções nas IAs CLI da própria máquina, revisa PRs, controla cota e entrega. É o usuário principal; a fábrica roda na máquina dele.
 
-**Cliente.** Encomenda o app. Preenche o formulário de requisitos, responde às perguntas de retorno, acompanha as etapas e aceita (ou pede ajuste) em cada entrega. Não precisa de conta nem de conhecimento técnico.
+**Cliente.** Encomenda o app. Preenche o formulário de requisitos e responde às perguntas de retorno. No MVP, acompanhamento e aceite de cada entrega são registrados pelo engenheiro a partir do contato com o cliente; aceite direto por link é ideia de backlog. Não precisa de conta nem de conhecimento técnico.
 
 **IA CLI (runtime).** Ferramenta instalada na máquina do engenheiro que executa uma etapa: lê a issue, trabalha numa branch, produz código e evidências. É substituível; a fábrica fala com ela pelo contrato de [05-CONTRATO-RUNTIME-IA.md](05-CONTRATO-RUNTIME-IA.md).
 

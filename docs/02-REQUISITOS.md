@@ -10,8 +10,8 @@ IDs estáveis: um ID nunca muda de significado nem é reutilizado. Requisito rem
 
 ### Levantamento de requisitos
 - **RF-03** (M2) Gerar link de formulário por projeto; cliente preenche sem conta; respostas são salvas com data e origem.
-- **RF-04** (M2) Questionamento guiado: a partir das respostas, gerar perguntas de retorno sobre lacunas, ambiguidades e decisões pendentes, em rodadas.
-- **RF-05** (M2) Critério de completude explícito: requisitos só são "aprovados" com aceite registrado do engenheiro; lacunas aceitas ficam marcadas como aceitas, não escondidas.
+- **RF-04** (M2) Questionamento guiado sem IA: checklist estruturado de cobertura + heurísticas determinísticas (campos obrigatórios, termos vagos configuráveis) geram perguntas de retorno sobre lacunas e ambiguidades, em rodadas, com curadoria do engenheiro. Assistência de IA ao questionamento entra depois do M4, com cota registrada.
+- **RF-05** (M2) Critério de completude explícito: requisitos só são "aprovados" com aceite registrado do engenheiro e aceite do cliente registrado pelo engenheiro (no MVP o cliente não aceita direto por link; ver backlog); lacunas aceitas ficam marcadas como aceitas, não escondidas.
 
 ### Etapas de entrega
 - **RF-06** (M3) Dividir requisitos aprovados em etapas com objetivo, escopo, exclusões, dependências e critério de aceite; dependências formam um DAG validado (ciclo/órfã são erro visível).

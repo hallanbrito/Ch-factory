@@ -19,9 +19,9 @@ Primeira fatia de código. Critérios de aceite:
 
 ## Marco 2 — Requisitos de verdade (formulário + questionamento)
 
-- [ ] Cliente preenche formulário por link compartilhável, sem conta.
-- [ ] Motor de questionamento guiado aponta lacunas/ambiguidades e gera perguntas de retorno.
-- [ ] Critério explícito de "requisitos completos o bastante" com aceite do engenheiro e do cliente.
+- [ ] Cliente preenche formulário por link compartilhável, sem conta, em listener separado do painel (topologia em ADR-006).
+- [ ] Questionamento guiado sem IA (checklist + heurísticas + curadoria) aponta lacunas/ambiguidades e gera perguntas de retorno.
+- [ ] Critério explícito de "requisitos completos o bastante" com aceite do engenheiro e aceite do cliente registrado pelo engenheiro.
 
 ## Marco 3 — Etapas de entrega
 

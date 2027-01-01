@@ -10,15 +10,15 @@ Entidades conceituais do MVP. O esquema físico (SQLite) nasce na Fatia 1 e este
 
 **Requisito/Resposta** — item do levantamento. Pertence a um Projeto. Campos: pergunta, resposta, origem (formulário, rodada de questionamento, engenheiro), estado, criado_em, respondido_em.
 
-**Etapa** — fatia de entrega. Pertence a um Projeto. Campos: título, objetivo, escopo, exclusões, critério de aceite, estado, issue GitHub vinculada (opcional), ordem sugerida. Dependências entre etapas formam o DAG.
+**Etapa** — fatia de entrega. Pertence a um Projeto. Campos: título, objetivo, escopo, exclusões, critério de aceite, estado, perfil de execução, baseline (branch/commit de partida), issue GitHub vinculada (opcional), ordem sugerida. Dependências entre etapas formam o DAG.
 
-**Execução** — uma tentativa de realizar uma Etapa. Campos: etapa, runtime, branch, workspace, estado, início/fim, motivo do encerramento, PR resultante (opcional), logs/evidências.
+**Execução** — uma tentativa de realizar uma Etapa. Campos: etapa, tipo de executor (`runtime` ou `manual`), runtime (opcional; vazio em execução manual do engenheiro), branch, workspace, estado, início/fim, motivo do encerramento, PR resultante (opcional), logs/evidências.
 
 **Runtime/IA** — uma IA CLI instalada e configurada. Campos: nome de exibição, perfil de trabalho que atende, comando/adapter, capacidades declaradas, limites conhecidos.
 
 **Cota/Consumo** — registro de uso. Pertence a uma Execução e a um Runtime. Campos: tipo (tokens, chamadas, tempo, créditos), quantidade ou `desconhecido`, janela de reset quando conhecida, medido_em.
 
-**Evidência** — prova vinculada a Etapa/Execução: resultado de testes, link de PR, screenshot, nota de revisão, aceite do cliente.
+**Evidência** — prova vinculada a uma Etapa, com execução opcional: resultado de testes, link de PR, screenshot, nota de revisão, aceite do cliente. Assim etapa manual e aceite também têm evidência.
 
 **Evento** — registro imutável de transição: entidade, tipo, ator, data, detalhes mínimos.
 
@@ -29,9 +29,9 @@ Cliente 1─N Projeto 1─N Requisito/Resposta
                 │
                 ├─N Etapa N─N Etapa (dependências, DAG)
                 │     │
-                │     └─N Execução N─1 Runtime
-                │              ├─N Cota/Consumo
-                │              └─N Evidência
+                │     ├─N Evidência (execução opcional)
+                │     └─N Execução N─0..1 Runtime
+                │              └─N Cota/Consumo
                 └─N Evento
 ```
 
@@ -44,7 +44,7 @@ Cliente 1─N Projeto 1─N Requisito/Resposta
 
 ## Regras
 
-- Nenhuma entidade é apagada de verdade: arquiva-se/cancela-se, para o histórico continuar contando a história.
+- Nenhuma entidade é apagada de verdade no fluxo normal: arquiva-se/cancela-se, para o histórico continuar contando a história. Exceção LGPD: a pedido do titular, dados pessoais são anonimizados/redigidos, preservando o esqueleto histórico e um evento de exclusão.
 - Consumo desconhecido grava-se como desconhecido — nunca como zero.
 - Vínculos com GitHub guardam owner/repo/número/URL; o conteúdo continua no GitHub.
 - Dados pessoais do cliente: só o necessário para o projeto, conforme [06-SEGURANCA.md](06-SEGURANCA.md).

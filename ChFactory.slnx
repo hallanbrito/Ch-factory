@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/ChFactory.Api/ChFactory.Api.csproj" />
+  <Project Path="src/Modules/Projects/ChFactory.Projects.csproj" />
+  <Project Path="src/Modules/Requirements/ChFactory.Requirements.csproj" />
+  <Project Path="tests/ChFactory.Tests/ChFactory.Tests.csproj" />
+</Solution>

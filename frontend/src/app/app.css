@@ -1,0 +1,9 @@
+main { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+.sub { color: #555; }
+section { border-top: 1px solid #ddd; padding: 1rem 0; }
+form { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0; }
+input, select { padding: .45rem; }
+li { margin: .4rem 0; }
+li.pendente { background: #fff7e0; }
+.tag { background: #f5c542; border-radius: .5rem; padding: 0 .4rem; font-size: .8em; }
+.erro { background: #ffe0e0; padding: .5rem; }

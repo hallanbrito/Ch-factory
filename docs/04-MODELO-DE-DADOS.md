@@ -48,3 +48,16 @@ Cliente 1─N Projeto 1─N Requisito/Resposta
 - Consumo desconhecido grava-se como desconhecido — nunca como zero.
 - Vínculos com GitHub guardam owner/repo/número/URL; o conteúdo continua no GitHub.
 - Dados pessoais do cliente: só o necessário para o projeto, conforme [06-SEGURANCA.md](06-SEGURANCA.md).
+## Esquema físico do Marco 1 (implementado)
+
+SQLite (WAL), um arquivo, `DbContext` por módulo com migrações versionadas próprias:
+
+| Tabela | Módulo | Observação |
+|---|---|---|
+| `projetos_clientes` | Projects | Cliente; arquivamento em `ArquivadoEm`, sem exclusão |
+| `projetos_projetos` | Projects | Projeto; FK para `projetos_clientes` (mesmo módulo), `Estado` inicial `levantamento` |
+| `projetos_eventos` | Projects | Evento de auditoria do módulo |
+| `requisitos_requisitos` | Requirements | Requisito/Resposta; `ProjetoId` é vínculo lógico (sem FK entre módulos), `Estado` inicial `perguntado` |
+| `requisitos_eventos` | Requirements | Evento de auditoria do módulo |
+
+Históricos de migração separados: `__EFMigrationsHistory_Projects` e `__EFMigrationsHistory_Requirements`. IDs são GUIDs; datas `DateTimeOffset` em UTC.

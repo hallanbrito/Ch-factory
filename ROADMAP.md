@@ -11,11 +11,11 @@ Marcos por **critério de aceite**, sem datas prometidas. Só a próxima fatia v
 
 Primeira fatia de código. Critérios de aceite:
 
-- [ ] Monólito modular sobe localmente com um comando, com SQLite criado por migração.
-- [ ] É possível cadastrar um Cliente e um Projeto (o primeiro cadastro é a própria fábrica).
-- [ ] É possível registrar requisitos/respostas de um projeto e ver o que falta responder.
-- [ ] Testes automatizados rodam em CI com um único runner.
-- [ ] STATUS.md atualizado na mesma PR.
+- [x] Monólito modular sobe localmente com um comando, com SQLite criado por migração.
+- [x] É possível cadastrar um Cliente e um Projeto (o primeiro cadastro é a própria fábrica).
+- [x] É possível registrar requisitos/respostas de um projeto e ver o que falta responder.
+- [ ] Testes automatizados rodam em CI com um único runner. (Workflow pronto em `.github/workflows/ci.yml`; falta o upload manual do arquivo e o primeiro check verde — ver STATUS.md.)
+- [x] STATUS.md atualizado na mesma PR.
 
 ## Marco 2 — Requisitos de verdade (formulário + questionamento)
 

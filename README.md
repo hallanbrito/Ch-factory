@@ -4,7 +4,14 @@ Fábrica de apps local-first para o engenheiro de software gerenciar a construç
 
 **Para quem:** o engenheiro de software (dono/PO da fábrica) e, na ponta, o cliente que encomenda o app.
 
-**Estado atual (honesto):** fase de documentação. Ainda não há código. O primeiro projeto da fábrica é ela mesma. Ver [STATUS.md](STATUS.md).
+**Estado atual (honesto):** Marco 1 implementado nesta branch/PR — esqueleto executável .NET 10 + EF Core/SQLite + Angular fino, com cadastro de Cliente/Projeto e requisitos/respostas. O primeiro projeto da fábrica é ela mesma. Ver [STATUS.md](STATUS.md).
+
+## Como rodar
+
+Pré-requisitos: SDK .NET fixado em [global.json](global.json) e Node fixado em [.nvmrc](.nvmrc).
+
+- Subir (um comando): `./run.sh` (Linux/macOS) ou `.\run.ps1` (Windows) — compila o Angular, aplica as migrações no SQLite local (`data/chfactory.db`) e serve painel + API em `http://127.0.0.1:5080` (só loopback).
+- Testar (um comando): `./test.sh` ou `.\test.ps1` — xUnit do backend + testes do frontend.
 
 ## Como ler este repositório
 

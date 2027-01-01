@@ -1,0 +1,54 @@
+# 03 — Arquitetura
+
+Decisões de fundo estão nos ADRs; este documento descreve a forma pretendida. Nada aqui está implementado ainda (ver [STATUS.md](../STATUS.md)).
+
+## Forma geral
+
+**Monólito modular local-first** (ADR-002): uma aplicação, módulos com fronteiras explícitas, um banco SQLite, interface web local. Sem microsserviços, sem três pacotes com fronteiras borradas — foi um dos erros do CHDevFlow.
+
+```
+┌────────────────────────────────────────────────────┐
+│ Interface web local (engenheiro)  │ Formulário     │
+│                                   │ público (link) │
+├────────────────────────────────────────────────────┤
+│ Módulos                                            │
+│  clientes/projetos │ requisitos/questionamento     │
+│  etapas (DAG)      │ execuções/runtimes            │
+│  cota/consumo      │ histórico GitHub              │
+├────────────────────────────────────────────────────┤
+│ SQLite (estado)    │ Eventos internos (registro)   │
+├────────────────────────────────────────────────────┤
+│ Adapters: GitHub API │ Runtimes IA CLI (sandbox)   │
+└────────────────────────────────────────────────────┘
+```
+
+## Módulos e fronteiras
+
+- **clientes/projetos** — cadastro e objetivo do projeto. Não conhece IA nem GitHub.
+- **requisitos** — formulário, respostas, rodadas de questionamento, completude. Não conhece execução.
+- **etapas** — plano de entrega e DAG de dependências; validação de ciclo/órfã fail-closed (herança do Control Center do CHDevFlow).
+- **execuções/runtimes** — dispara/para/retoma execuções pelo contrato de [05-CONTRATO-RUNTIME-IA.md](05-CONTRATO-RUNTIME-IA.md); cada runtime é um adapter.
+- **cota/consumo** — registra consumo por execução e agrega por runtime; "desconhecido" é valor válido.
+- **histórico GitHub** — sincroniza commits/PRs/issues por repositório e projeta o futuro (etapas restantes).
+
+Regra de fronteira: módulos se falam por serviços internos e eventos registrados; nenhum módulo acessa a tabela de outro diretamente. Adapter externo (GitHub, runtime) nunca vaza tipo próprio para dentro do domínio.
+
+## Persistência
+
+SQLite desde o dia 1 (ADR-002), com migrações versionadas. Estado não vive em JSON solto, snapshot manual nem só no GitHub — outro erro do CHDevFlow que não se repete. GitHub é integração e fonte do histórico de código; a fábrica é fonte do estado do processo (requisitos, etapas, execuções, cota).
+
+## Eventos
+
+Toda transição importante (resposta recebida, etapa aprovada, execução disparada/parada, PR vinculada, aceite) gera um evento registrado com data, ator (engenheiro, cliente, runtime, sistema) e referência. É a base da linha do tempo do projeto e da auditoria — sem virar um sistema de custódia antes de existir produto.
+
+## Integração GitHub
+
+Via API oficial, com o menor escopo possível (ADR-004): ler histórico, criar issue a partir de etapa, vincular PR. Merge nunca é feito pela fábrica.
+
+## Sandbox de execução
+
+Runtime de IA executa isolado conforme ADR-003 e [06-SEGURANCA.md](06-SEGURANCA.md): workspace próprio por execução, limites de recurso, rede conforme política da etapa, cleanup em cancelamento/timeout.
+
+## O que deliberadamente não há
+
+Fila distribuída, cache externo, autenticação multiusuário, API pública. Se um dia forem necessários, entram como fatia com ADR próprio — não como pré-requisito.

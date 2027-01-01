@@ -1,0 +1,62 @@
+name: Etapa (fatia de entrega)
+description: Unidade de trabalho verificável da fábrica — objetivo, escopo, aceite e evidências.
+title: "[Etapa] "
+labels: ["etapa"]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: O que esta etapa entrega, em linguagem verificável.
+    validations:
+      required: true
+  - type: textarea
+    id: escopo
+    attributes:
+      label: Escopo
+      description: O que está dentro desta etapa.
+    validations:
+      required: true
+  - type: textarea
+    id: exclusoes
+    attributes:
+      label: Exclusões
+      description: O que explicitamente NÃO faz parte (vira backlog ou outra etapa).
+    validations:
+      required: true
+  - type: textarea
+    id: dependencias
+    attributes:
+      label: Dependências
+      description: Etapas/issues que precisam estar aceitas antes desta ficar pronta.
+  - type: textarea
+    id: criterio-aceite
+    attributes:
+      label: Critério de aceite
+      description: Como se prova que está pronto. Sem critério verificável, a etapa não nasce.
+    validations:
+      required: true
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: Evidências exigidas
+      description: Testes, logs, screenshots, PR vinculada, registro de consumo/cota.
+    validations:
+      required: true
+  - type: dropdown
+    id: perfil-execucao
+    attributes:
+      label: Perfil de execução
+      description: Cargo/perfil de trabalho, nunca ferramenta nomeada.
+      options:
+        - Implementar
+        - Auditar/revisar
+        - Documentar
+        - Manual (engenheiro)
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: Baseline
+      description: Branch/commit de partida e estado relevante do projeto.

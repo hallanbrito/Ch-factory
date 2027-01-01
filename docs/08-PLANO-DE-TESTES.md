@@ -4,7 +4,7 @@ Cultura de testes herdada do CHDevFlow; tamanho e fragilidade dos testes, não.
 
 ## Estratégia
 
-- **Um único runner**, um comando, resultado determinístico. Sem mistura de frameworks.
+- **Um runner por camada**, acionados por **um único comando** na raiz, com resultado determinístico: `xUnit` (`dotnet test`) cobre todo o domínio, integração SQLite, fakes e sandbox no backend; o frontend Angular permanece como UI fina ([ADR-005](adr/ADR-005-stack-dotnet-angular.md)). Sem mistura de frameworks na mesma camada.
 - **Testes pequenos e nomeados pelo comportamento**, não arquivos gigantes acumulados. Arquivo de teste que ninguém consegue ler é dívida, não cobertura.
 - **Runtime fake** para testar despacho/cancelamento/retomada sem chamar IA de verdade nem gastar cota — padrão herdado da Sentinela do CHDevFlow.
 - **GitHub fake** (respostas gravadas/fixtures) para sincronização de histórico; teste que depende de rede ou de repositório real não entra na suíte padrão.

@@ -12,15 +12,14 @@
 - RF-02: cadastrar perguntas, registrar respostas e listar pendentes (`perguntado`), sem apagar registros.
 - UI Angular fina (standalone + signals) operando RF-01/RF-02, servida pelo host após o build.
 - Um comando para subir (`run.sh`/`run.ps1`) e um para testar (`test.sh`/`test.ps1`); versões fixadas em `global.json` (.NET) e `.nvmrc`/`engines` (Node).
-- Testes xUnit de integração com SQLite temporário e migrações reais + teste do frontend, provados localmente (evidências na PR).
+- Testes xUnit de integração com SQLite temporário e migrações reais (`5/5`) + teste do frontend Angular (`1/1`) provados localmente e em CI no GitHub Actions (`.github/workflows/ci.yml`) com build sem warnings.
 
 ## Limites reais (o que ainda NÃO existe)
 
-- **CI ainda não provado:** o workflow `.github/workflows/ci.yml` está pronto, mas a escrita dele pela integração do GitHub é recusada; falta o upload manual do arquivo pelo engenheiro e o primeiro check verde. Por isso o item de CI do Marco 1 no ROADMAP segue desmarcado.
 - Sem formulário público do cliente, sem questionamento guiado, sem etapas/DAG, sem despacho para IA CLI, sem medição de cota (Marcos 2–5).
 - Sem autenticação (painel só em loopback, por decisão) e sem deploy.
 - Nenhum runtime de IA foi homologado; capacidades e cotas citadas são hipóteses a verificar na fatia correspondente.
 
 ## Próximo passo
 
-Gate humano da Draft PR do Marco 1 (issue #3): revisar, subir o `.github/workflows/ci.yml` manualmente, confirmar o CI verde e mergear. Depois, abrir a primeira fatia do Marco 2 (formulário do cliente em listener separado, com ADR-006).
+Gate humano da PR #4 (issue #3): revisão final e merge pelo engenheiro. Depois do merge, abrir a primeira fatia do Marco 2 (formulário do cliente em listener separado, com ADR-006).

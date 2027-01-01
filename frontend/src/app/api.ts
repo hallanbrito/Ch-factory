@@ -14,8 +14,8 @@ export class Api {
   criarCliente(nome: string, contato: string): Observable<Cliente> {
     return this.http.post<Cliente>('/api/clientes', { nome, contato: contato || null, observacoes: null });
   }
-  editarCliente(id: string, nome: string, contato: string): Observable<Cliente> {
-    return this.http.put<Cliente>(`/api/clientes/${id}`, { nome, contato: contato || null, observacoes: null });
+  editarCliente(id: string, nome: string, contato: string, observacoes?: string): Observable<Cliente> {
+    return this.http.put<Cliente>(`/api/clientes/${id}`, { nome, contato: contato || null, observacoes: observacoes ?? null });
   }
   arquivarCliente(id: string): Observable<Cliente> { return this.http.post<Cliente>(`/api/clientes/${id}/arquivar`, {}); }
 
